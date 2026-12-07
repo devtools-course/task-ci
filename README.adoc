@@ -1,0 +1,90 @@
+= Task CI
+
+> Fenrir ID: `ci` +
+> Branch: `ci` +
+> Points: `100`
+
+== Task submission
+
+
+Create a project on https://gitlab.com[GitLab]. Add your reviewer as a maintainer to the project. Create branches `main` and `dev`. Solve the task on `dev` and create a Merge Request from `dev` to `main`.
+
+CAUTION: You *cannot* use `.gitlab-ci.yml` file. All CI scripts must be located at the `ci` directory with `main.yaml` as an entrypoint. Put each part's solution in a _separate_ CI file.
+
+Create a https://docs.gitlab.com/user/project/settings/project_access_tokens/[Project Access Token]. It **must not** expire until the semester finishes. Save it to the `project.tkn` file in your **main** course repo.
+
+NOTE: Use the legacy token. Choose scopes wisely, otherwise, the tests might fail.
+
+Add the solution repo as a git submodule to the main repo in the `ci` subdirectory:
+
+[,text,subs="+macros"]
+----
+icon:folder[] ...
+├─ icon:folder[] ci
+│  ├─ icon:folder[] ci
+│  └─ icon:folder[] .git
+├─ icon:lock[] project.tkn
+├─ icon:file-text[] .gitmodules
+└─ icon:folder[] .git
+----
+
+Each part costs 20 points. The job dependency graph is:
+
+image::dag.png[]
+
+== Simple job
+
+Stage: `simple`
+
+The job must execute `echo 'Hello world'`. That's all :)
+
+== Parallel jobs
+
+Stage: `parallel`
+
+Define two jobs: `alpha` and `beta`. Each must last 45 seconds. The `alpha` job must succeed while `beta` must fail.
+
+Both jobs must depend on the `simple` job.
+
+== Secrets
+
+Stage: `simple`
+
+Define a job `secrets` which runs the `runner` script. The script uses three variables:
+
+* `DATABASE`  --  must be declared in the job definition
+* `USER`  --  must be a non-hidden project env
+* `PASSWORD`  --  must be a hidden secret
+
+== Artifacts
+
+Stage: `build`
+
+Define a job `node`. It depends on the `alpha` and `beta` jobs. The job must build the site and export it to the artifacts.
+
+* To build the project run `npx antora antora-playbook.yml`. The creates files are put into `build` directory.
+* To install dependencies run `npm install` beforehand. The dependencies are installed in the `node_modules` directory.
+
+TIP: Use `node:22-alpine` image.
+
+== Docker images
+
+Stage: `build`
+
+Define a `docker` job which builds an image from the `Dockerfile` (see `src` directory). The image must be pushed to the GitLab Container Registry of your project. Image's name is `calpine` and its tag is `mu`. The job depends on the `node
+
+== Questions
+* What is `service`? When to use?
+* How to access a service?
+* What is `cache`? When to use it?
+
+== Copyright
+
+pass:[<i class="fab fa-creative-commons"></i>]
+pass:[<i class="fab fa-creative-commons-by"></i>]
+pass:[<i class="fab fa-creative-commons-nc"></i>]
+pass:[<i class="fab fa-creative-commons-sa"></i>]
+
+The project is licensed under the terms of the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+(C) 2026-present *Iwan Kalinin* <mailto:koefic.cien@gmail.com[koefic.cien@gmail.com]>

@@ -1,0 +1,12 @@
+site:
+  title: HI
+  start_page: hi::index.adoc
+
+content:
+  sources:
+    - url: .
+      branches: [ 'dev' ]
+
+ui:
+  bundle:
+    url: https://github.com/devtools-course/antora-ui/releases/download/latest/ui-bundle.zip

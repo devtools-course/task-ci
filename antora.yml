@@ -1,0 +1,5 @@
+name: hi
+version: hi
+title: hi
+nav:
+  - modules/ROOT/nav.adoc

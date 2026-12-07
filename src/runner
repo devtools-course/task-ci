@@ -1,0 +1,7 @@
+#! /usr/bin/env bash
+
+echo "Db-${DATABASE}"
+echo "User-${USER}"
+echo "Pass-${PASSWORD}"
+
+[ "${PASSWORD}" = "delta-schtrich" ] && [ "${USER}" = "gamma" ] && [ "${DATABASE}" = "omicron" ]
