@@ -30,7 +30,7 @@ icon:folder[] ...
 
 Each part costs 20 points. The job dependency graph is:
 
-image::dag.png[]
+image::https://github.com/devtools-course/task-ci/blob/77a82583c6b232bc6f71e66bed36961c8cbc3239/dag.png[]
 
 == Simple job
 
