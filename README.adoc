@@ -28,6 +28,8 @@ icon:folder[] ...
 └─ icon:folder[] .git
 ----
 
+IMPORTANT: When adding the solution as a submodule, use *http link*!
+
 Each part costs 20 points. The job dependency graph is:
 
 image::https://raw.githubusercontent.com/devtools-course/task-ci/refs/heads/main/dag.png[]
@@ -55,6 +57,17 @@ Define a job `secrets` which runs the `runner` script. The script uses three var
 * `DATABASE`  --  must be declared in the job definition
 * `USER`  --  must be a non-hidden project env
 * `PASSWORD`  --  must be a hidden secret
+
+[%autowidth]
+|===
+h| env h| value
+| `DATABASE`
+| `omicron`
+| `USER`
+| `gamma`
+| `PASSWORD`
+| `delta-schtrich`
+|===
 
 == Artifacts
 
